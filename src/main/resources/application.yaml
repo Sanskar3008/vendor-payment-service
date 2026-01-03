@@ -1,3 +1,59 @@
+server:
+  port: 8084
+
 spring:
   application:
     name: vendor-payment-service
+
+  # =========================
+  # DATABASE (H2)
+  # =========================
+  datasource:
+    url: jdbc:h2:mem:vendor_payment_db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# =========================
+# SECURITY / JWT
+# =========================
+jwt:
+  secret: rmo-secret-key-rmo-secret-key-rmo-secret-key
+
+# =========================
+# VENDOR PAYMENT CONFIG
+# =========================
+vendor:
+  serial-prefix: VPWU
+  per-check-limit: 50000
+
+# =========================
+# AGENT LIMIT SERVICE
+# =========================
+agent:
+  limit:
+    service:
+      url: http://localhost:8082
+
+# =========================
+# SWAGGER / OPENAPI
+# =========================
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+  api-docs:
+    path: /v3/api-docs
